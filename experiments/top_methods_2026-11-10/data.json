@@ -1,0 +1,12 @@
+{
+  "training_origins": 1811,
+  "evaluation_origins": 1059,
+  "training_labels": 21083,
+  "evaluation_labels": 12520,
+  "rank4_augmented_rows": 6139,
+  "patient_count": 248,
+  "data_sha256": {
+    "train_clinical_data.csv": "0897237a7c943f6afda9e083cf534eb0b506e5e00ffedad9bdc0c69248b86722",
+    "train_proteins.csv": "e6ec158bf3013338989806897276485ab930787d691f1eb1863c8da18e56f32d"
+  }
+}

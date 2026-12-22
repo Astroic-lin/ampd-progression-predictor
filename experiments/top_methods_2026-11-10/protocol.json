@@ -1,0 +1,75 @@
+{
+  "started_at": "2026-11-10T15:58:12.585602+08:00",
+  "methods": {
+    "ridge_previous": "上轮 Ridge（采血起点训练）",
+    "ridge_expanded": "Ridge（扩展临床起点训练）",
+    "rank4_deep_mlp": "第四名式 10层×24 MLP",
+    "rank5_group_trends": "第五名式分组线性/保序",
+    "rank1_lgb_distribution": "第一名思路 LGB分类+SMAPE决策",
+    "rank1_lgb_mean": "相同LGB分布取期望值",
+    "rank1_smape_nn": "第一名思路 SMAPE神经网络",
+    "rank1_equal_blend": "第一名思路 LGB/NN等权融合"
+  },
+  "outer_cv": "Unmodified folds.csv; same 12,520 scoring labels as previous experiment",
+  "selection": "LGB rounds and first-style NN epochs selected on inner held-out patients only; then refit full outer training patients",
+  "inner_split": "20% of outer training patients, seed 42+outer_fold, shared by LGB and NN",
+  "rank4": {
+    "hidden_layers": 10,
+    "hidden_size": 24,
+    "loss": "MAE",
+    "batch": 32,
+    "schedule": "12 epochs Adam lr=.001 + fresh Adam 12 epochs lr=.0001",
+    "replicates_per_fold": 1,
+    "framework": "PyTorch, replacing original TensorFlow",
+    "training": "Original public cells 8/9/10/12 augmentation, selecting training patients before scaling/training",
+    "selection": "Fixed original 24 epochs; no outer-label checkpoint selection"
+  },
+  "rank5": {
+    "optimizers": "Original public fifth-place constant/linear/isotonic optimizers",
+    "history": "API-month prefix; unknown baseline; ill group stays ill",
+    "adaptation": "5 folds and common scoring rows; observed labels only; boundary-safe healthy step prediction"
+  },
+  "rank1": {
+    "status": "Inspired by author writeup; original source unavailable, not exact winning reproduction",
+    "lgb_params": {
+      "objective": "multiclass",
+      "num_class": 87,
+      "metric": "None",
+      "learning_rate": 0.03,
+      "num_leaves": 7,
+      "max_depth": 3,
+      "min_data_in_leaf": 30,
+      "lambda_l2": 10.0,
+      "max_bin": 63,
+      "verbosity": -1,
+      "num_threads": 1,
+      "force_col_wise": true,
+      "deterministic": true,
+      "feature_pre_filter": false
+    },
+    "max_boost_rounds": 300,
+    "inner_early_stopping_rounds": 30,
+    "classes": 87,
+    "decision": "Integer minimizing expected SMAPE+1 vs distribution mean ablation",
+    "nn": "64/64 ReLU + LeakyReLU output; Adam lr=.001 cosine horizon100; SMAPE+1 loss; batch256; max100 inner epochs; min30/patience20",
+    "blend": "0.5 LGB SMAPE-optimal point + 0.5 unrounded NN; fixed before scoring"
+  },
+  "training_scope": "First/fifth/Ridge-expanded use API-month clinical origins at/after first protein collection; evaluation origins remain protein-sampled only",
+  "supplemental": false,
+  "proteomics_values": false,
+  "postprocess": "Nonnegative clip and numpy rounding. Only Ridge uses its previous fixed UPDRS4 median fallback; other methods learn all four targets.",
+  "bootstrap": "2,000 paired patient-cluster resamples of fixed OOF predictions, seed42; no multiple-comparison correction or refitting",
+  "seed": 42,
+  "script_sha256": "1f80f2bad6a4f23f3213cac4cc72980f36ae9d7a4f3194aae82bf4bf2cc9cbd9",
+  "methods_sha256": "d2deac03b8e14badc29b2773d66facfdf69eec2980f14b1fea8c3cd1e7637c46",
+  "sources_sha256": {
+    "rank4": "1828d80b8ef0d6b79ca81bf56fa293fbea811bd5353312e9f5809656c3cd69e9",
+    "rank5": "61691cae828b717300d30e476125672d6b8f843a4ca5f0e71db039532bb5c157"
+  },
+  "folds_sha256": "86abdd0826bffee29138ba84d1ef845458027b80c8995445b9efc651eded65e6",
+  "environment": {
+    "python": "3.9.6",
+    "torch": "2.8.0",
+    "lightgbm": "4.6.0"
+  }
+}

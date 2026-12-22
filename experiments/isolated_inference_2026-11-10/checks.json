@@ -1,0 +1,9 @@
+{
+  "same_original_folds": true,
+  "same_original_scoring_rows": 12578,
+  "sandbox_children": 30,
+  "raw_file_read_probes_blocked": 90,
+  "training_features_from_events_only": true,
+  "outer_labels_excluded_from_selection": true,
+  "future_batches_delivered_only_after_previous_predictions": true
+}

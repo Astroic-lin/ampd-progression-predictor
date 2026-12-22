@@ -1,0 +1,96 @@
+{
+  "scope": "Selected feature checks and split checks, not full model/CV reproduction",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1"
+  },
+  "data": {
+    "clinical_rows": 2615,
+    "patients": 248,
+    "train_supplemental_patient_overlap": 0,
+    "month12_updrs_medians_by_observed_month6_visit": {
+      "False": {
+        "patients": 54,
+        "updrs_1": 2.0,
+        "updrs_2": 0.0,
+        "updrs_3": 1.0,
+        "updrs_4": 0.0
+      },
+      "True": {
+        "patients": 189,
+        "updrs_1": 6.0,
+        "updrs_2": 5.0,
+        "updrs_3": 19.0,
+        "updrs_4": 0.0
+      }
+    }
+  },
+  "data_sha256": {
+    "train_clinical_data.csv": "0897237a7c943f6afda9e083cf534eb0b506e5e00ffedad9bdc0c69248b86722",
+    "train_proteins.csv": "e6ec158bf3013338989806897276485ab930787d691f1eb1863c8da18e56f32d",
+    "supplemental_clinical_data.csv": "c55db4a4a5ce31188621c96f02a6f81bc2861fd5d20b773ff8270efb9a4e7905"
+  },
+  "rank2": {
+    "have_month_checks": 26150,
+    "future_visit_dependence_found": false,
+    "training_cv_available": false,
+    "note": "Public notebook loads pretrained weights; training split and preprocessing cannot be certified."
+  },
+  "rank3": {
+    "baseline_protein_visits": 194,
+    "baseline_cells_changed_by_modifying_only_future_proteins": 40587,
+    "baseline_rows_changed": 194,
+    "get_diff_prefix_checks": 2615,
+    "note": "get_smape uses full reference means; causal grouping alone does not make the complete pipeline causal. No assertion about resulting leaderboard score."
+  },
+  "rank4": {
+    "pre_augmentation_rows": 2502,
+    "future_mask_checks": 12385,
+    "augmented_rows": 6139,
+    "rows_without_causal_history_interpretation": 0,
+    "uses_all_rows_each_repeat": true,
+    "active_validation_data": false,
+    "note": "Full-data scaling is valid for final training. A new held-out CV must fit scaling separately inside each training fold."
+  },
+  "rank5": {
+    "expanded_samples": 7206,
+    "base_month0_samples": 723,
+    "base_month0_group": "unknown",
+    "patient_overlaps_per_fold": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "history_prefix_comparisons": 7206,
+    "note": "Training groups update chronologically; whole-patient EDA groups are not the model inputs at baseline.",
+    "clinical_vs_USE_history_group_mismatches": 3,
+    "clinical_vs_USE_history_examples": [
+      {
+        "patient_id": 17414,
+        "base": 36,
+        "clinical_group": "ill",
+        "api_supported_group": "healthy"
+      },
+      {
+        "patient_id": 17414,
+        "base": 48,
+        "clinical_group": "ill",
+        "api_supported_group": "healthy"
+      },
+      {
+        "patient_id": 17414,
+        "base": 60,
+        "clinical_group": "ill",
+        "api_supported_group": "healthy"
+      }
+    ]
+  }
+}

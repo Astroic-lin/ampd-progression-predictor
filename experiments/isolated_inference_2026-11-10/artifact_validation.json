@@ -1,0 +1,11 @@
+{
+  "full_test_suite_passed": 30,
+  "prediction_children": 30,
+  "distinct_prediction_processes": 30,
+  "raw_file_probes_denied": 90,
+  "model_packages_reloaded_and_predictions_reproduced": 30,
+  "same_original_scoring_keys": true,
+  "recorded_errors_independently_recalculated": true,
+  "source_hashes_match_frozen_protocol": true,
+  "inference_packages_have_no_raw_training_records_or_labels": true
+}

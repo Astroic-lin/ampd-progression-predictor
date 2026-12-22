@@ -1,0 +1,32 @@
+[
+  {
+    "fold": 0,
+    "outer_patient_overlap": 0,
+    "inner_patient_overlap": 0,
+    "outer_validation_used_for_selection": false
+  },
+  {
+    "fold": 1,
+    "outer_patient_overlap": 0,
+    "inner_patient_overlap": 0,
+    "outer_validation_used_for_selection": false
+  },
+  {
+    "fold": 2,
+    "outer_patient_overlap": 0,
+    "inner_patient_overlap": 0,
+    "outer_validation_used_for_selection": false
+  },
+  {
+    "fold": 3,
+    "outer_patient_overlap": 0,
+    "inner_patient_overlap": 0,
+    "outer_validation_used_for_selection": false
+  },
+  {
+    "fold": 4,
+    "outer_patient_overlap": 0,
+    "inner_patient_overlap": 0,
+    "outer_validation_used_for_selection": false
+  }
+]

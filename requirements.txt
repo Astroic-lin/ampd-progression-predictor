@@ -1,0 +1,19 @@
+# Core dependencies for the AMP-PD progression prediction experiment platform.
+# Verified CPU environment: Python 3.9.6 + PyTorch 2.8.0 (Python 3.9-3.12 supported).
+# Install:  python -m pip install -r requirements.txt
+# For a CUDA wheel, install torch separately first, e.g.:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+# then run this file again (pip will keep the already-installed CUDA torch).
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.6.1
+torch==2.8.0
+lightgbm==4.6.0
+PyYAML==6.0.3
+matplotlib==3.9.4
+statsmodels==0.14.4
+tensorboard==2.18.0
+pytest==8.4.2
+threadpoolctl>=3.1,<4
+tzdata>=2024.1

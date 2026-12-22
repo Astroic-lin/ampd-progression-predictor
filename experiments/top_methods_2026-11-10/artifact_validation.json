@@ -1,0 +1,54 @@
+{
+  "full_test_suite": {
+    "passed": 25,
+    "failed": 0
+  },
+  "source_hashes_match_protocol": true,
+  "same_scoring_keys_as_previous_experiment": true,
+  "fold_checks": [
+    {
+      "fold": 0,
+      "labels": 2368,
+      "splits_disjoint": true,
+      "saved_model_predictions_reproduced": true,
+      "rank4_scaler_train_only_verified": true,
+      "nn_epoch_selection_reproduced": true
+    },
+    {
+      "fold": 1,
+      "labels": 2484,
+      "splits_disjoint": true,
+      "saved_model_predictions_reproduced": true,
+      "rank4_scaler_train_only_verified": true,
+      "nn_epoch_selection_reproduced": true
+    },
+    {
+      "fold": 2,
+      "labels": 2618,
+      "splits_disjoint": true,
+      "saved_model_predictions_reproduced": true,
+      "rank4_scaler_train_only_verified": true,
+      "nn_epoch_selection_reproduced": true
+    },
+    {
+      "fold": 3,
+      "labels": 2556,
+      "splits_disjoint": true,
+      "saved_model_predictions_reproduced": true,
+      "rank4_scaler_train_only_verified": true,
+      "nn_epoch_selection_reproduced": true
+    },
+    {
+      "fold": 4,
+      "labels": 2494,
+      "splits_disjoint": true,
+      "saved_model_predictions_reproduced": true,
+      "rank4_scaler_train_only_verified": true,
+      "nn_epoch_selection_reproduced": true
+    }
+  ],
+  "neural_models_reloaded": 25,
+  "lgb_models_reloaded": 5,
+  "all_oof_metrics_recalculated": true,
+  "comparison_png_visually_reviewed": true
+}

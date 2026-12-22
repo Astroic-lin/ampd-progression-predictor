@@ -1,0 +1,16 @@
+{
+  "causal_history_prefix_rows_checked": 1059,
+  "labels_changed_features_unchanged": true,
+  "current_visit_protein_selection_checked": true,
+  "patients_total": 248,
+  "patients_evaluated": 248,
+  "base_visits": 1059,
+  "same_folds_for_valid_arms": true,
+  "data_sha256": {
+    "train_clinical_data.csv": "0897237a7c943f6afda9e083cf534eb0b506e5e00ffedad9bdc0c69248b86722",
+    "train_proteins.csv": "e6ec158bf3013338989806897276485ab930787d691f1eb1863c8da18e56f32d",
+    "train_peptides.csv": "3d1eba59f7def39fef4793a6e120e3ec84ab27c8911ae343fdcbf30a7324e301"
+  },
+  "same_scoring_rows_all_arms": true,
+  "observed_target_rows": 12520
+}

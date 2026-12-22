@@ -1,0 +1,123 @@
+{
+  "started_at": "2026-11-10T15:29:56.572607+08:00",
+  "objective": "Quantify process features, proteomics and deliberate leakage under shared patient folds",
+  "arms": [
+    {
+      "name": "median",
+      "description": "训练折目标中位数",
+      "valid": true
+    },
+    {
+      "name": "month",
+      "description": "仅月份 Ridge",
+      "valid": true
+    },
+    {
+      "name": "protein_month",
+      "description": "月份+蛋白 Ridge",
+      "valid": true
+    },
+    {
+      "name": "peptide_month",
+      "description": "月份+肽段聚合 Ridge",
+      "valid": true
+    },
+    {
+      "name": "causal_api",
+      "description": "因果访视历史 Ridge（API月份）",
+      "valid": true
+    },
+    {
+      "name": "causal_api_protein",
+      "description": "因果历史+蛋白 Ridge",
+      "valid": true
+    },
+    {
+      "name": "causal_api_peptide",
+      "description": "因果历史+肽段聚合 Ridge",
+      "valid": true
+    },
+    {
+      "name": "causal_clinical",
+      "description": "因果历史 Ridge（完整临床月份）",
+      "valid": true
+    },
+    {
+      "name": "causal_sample",
+      "description": "因果历史 Ridge（仅采血访视）",
+      "valid": true
+    },
+    {
+      "name": "INVALID_future_visits",
+      "description": "无效：未来访视标志",
+      "valid": false
+    },
+    {
+      "name": "INVALID_future_control",
+      "description": "无效：提前知道最终组别",
+      "valid": false
+    },
+    {
+      "name": "INVALID_global_preprocess",
+      "description": "无效：全量预处理",
+      "valid": false
+    },
+    {
+      "name": "INVALID_visit_split",
+      "description": "无效：按访视随机分折",
+      "valid": false
+    }
+  ],
+  "alpha": 100.0,
+  "hyperparameter_search": false,
+  "seed": 42,
+  "base_visits": "Protein sampled, present in clinical table, month in fixed MONTHS",
+  "history_months": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    36,
+    48,
+    60,
+    72,
+    84
+  ],
+  "train_and_eval_base_rows": "Identical for every arm",
+  "targets": [
+    "updrs_1",
+    "updrs_2",
+    "updrs_3",
+    "updrs_4"
+  ],
+  "horizons": [
+    0,
+    6,
+    12,
+    24
+  ],
+  "supplemental": false,
+  "folds": "Existing root folds.csv, reused without regeneration",
+  "primary_metric": "Row-weighted pooled OOF SMAPE+1, actual observed labels only",
+  "postprocess": "Nonnegative clip then numpy round; UPDRS4 uses training-fold horizon-specific median in all arms",
+  "peptides": "log1p mean PeptideAbundance per visit and UniProt, not full sequence features",
+  "bootstrap": {
+    "unit": "patient",
+    "paired": true,
+    "n_resamples": 2000,
+    "seed": 42,
+    "limitation": "Fixed fitted OOF predictions; does not refit models or estimate training/split variability"
+  },
+  "cohort_stress": "Leave each retrospective rule-defined cohort out; month, causal_api, causal_api_protein",
+  "invalid_controls": "Diagnostics only; never eligible final models",
+  "script_sha256": "4fd308796583f3911bf34bfb09c6bb30dc160fc7c7bbb72b6d0e225b214cb267",
+  "folds_sha256": "86abdd0826bffee29138ba84d1ef845458027b80c8995445b9efc651eded65e6",
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1"
+  },
+  "artifacts": "runs/leakage_2026-11-10"
+}

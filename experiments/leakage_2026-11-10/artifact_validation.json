@@ -1,0 +1,17 @@
+{
+  "related_tests": {
+    "passed": 15,
+    "failed": 0,
+    "command": "python -m pytest tests/test_features.py tests/test_splits.py tests/test_metrics.py tests/test_config.py tests/test_leakage_experiment.py -q"
+  },
+  "independent_checks": {
+    "arms_checked": 13,
+    "oof_unique_keys": true,
+    "identical_observed_rows_and_labels_all_arms": true,
+    "saved_errors_match_recalculation": true,
+    "valid_arm_preprocessor_fit_excludes_validation_rows": true,
+    "runner_script_matches_preregistered_hash": true,
+    "root_folds_match_preregistered_hash": true,
+    "comparison_png_visually_reviewed": true
+  }
+}

@@ -1,0 +1,56 @@
+experiment:
+  name: smoke
+  seed: 42
+  device: cpu
+  output_dir: runs
+
+data:
+  root: amp_data
+  base_visits: all
+  standardize: true
+  process:
+    enabled: true
+  proteins:
+    enabled: false
+
+cv:
+  scheme: patient_kfold
+  n_splits: 2
+  seed: 42
+  stratify_by: cohort
+
+model:
+  name: mlp
+  output_type: regression
+  params:
+    hidden_dims: [32]
+    dropout: 0.0
+    output_activation: softplus
+
+loss:
+  name: masked_mae
+
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0
+
+scheduler:
+  name: none
+
+trainer:
+  max_epochs: 2
+  batch_size: 128
+  amp: true
+  early_stopping:
+    enabled: false
+  checkpoint:
+    monitor: val_smape
+    mode: min
+    save_top_k: 1
+    save_last: true
+    load_best_at_end: true
+
+evaluation:
+  metrics: [smape_plus_1, mae]
+  bootstrap: 0

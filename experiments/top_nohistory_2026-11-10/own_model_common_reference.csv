@@ -1,0 +1,3 @@
+model,history_window,common_rows,smape_plus_1
+process_mlp,0,12520,64.91042075484712
+process_ordinal,0,12520,64.03813739380521

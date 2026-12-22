@@ -1,0 +1,19 @@
+{
+  "config_changes": [
+    "experiment.output_dir only; models, training, features, folds and evaluation left at original defaults"
+  ],
+  "runtime": "CPU, torch.set_num_threads(1), BLAS threads=1",
+  "source_sha256": {
+    "configs/process_mlp.yaml": "8fb2645f2cbcb93b1f35c753de059a265f018531d3a00127ff9761f60fabedec",
+    "configs/process_ordinal.yaml": "d2ef5ccd0382573269bc202dc1d02f79a32bac6b6b605b605d253b41678e1a86",
+    "ampd/data/clinical.py": "4a266f21148144a0abedee9539940602c7a61e43e668a2d88b243f0e06cb08a0",
+    "ampd/training/trainer.py": "01ae0529206e5e4893255b085b0000b37d92fae608acb1246acb079ecf37470e",
+    "ampd/runner.py": "776eb88952a9a1acec898e34d541183a0e2bfeecadabd2c89f82535f1cc2dc2f",
+    "folds.csv": "86abdd0826bffee29138ba84d1ef845458027b80c8995445b9efc651eded65e6"
+  },
+  "limitations": [
+    "Original pipeline selects checkpoints/early stopping on the same outer validation fold whose predictions are reported.",
+    "Original clinical history includes months outside the restricted API-month history used in the newer adaptations.",
+    "Original scoring rows=12578; newer common scoring rows=12520. Restricting scoring rows alone does not align training/history/model-selection settings."
+  ]
+}

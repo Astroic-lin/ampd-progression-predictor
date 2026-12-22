@@ -1,0 +1,55 @@
+{
+  "started_at": "2026-11-10T20:46:20.884794+08:00",
+  "methods": [
+    "rank4_deep_mlp",
+    "rank5_group_trends",
+    "rank5_current_signal",
+    "rank1_lgb_distribution",
+    "rank1_lgb_mean",
+    "rank1_smape_nn",
+    "rank1_equal_blend"
+  ],
+  "history_window": 0,
+  "masked_information": "All previous visits, visit gaps/counts, historical group identity, and all future visits; control/gap/count and noncurrent visit flags unknown",
+  "visible_information": "Current visit month/current presence flag, requested target, horizon/target month, current sample indicator; no protein/peptide values",
+  "fifth_primary": "group always unknown, faithful removal of history-derived group identity",
+  "fifth_secondary": "current_signal: ill only if current visit month is nonannual, otherwise unknown; no healthy inference from current annual month",
+  "comparisons": "Freeze old models/scalers and mask inference; then retrain with masking applied in training and inference",
+  "training_origins": "Same 1811 expanded clinical origins and 21083 observed labels as preceding top-method adaptation",
+  "rank4_adaptation": "Same 10x24 architecture/24-epoch schedule, now explicit current-origin/target-month pairs from shared expanded origins; old dedicated augmentation replaced so current origin is unambiguous",
+  "first_models": {
+    "lgb": {
+      "objective": "multiclass",
+      "num_class": 87,
+      "metric": "None",
+      "learning_rate": 0.03,
+      "num_leaves": 7,
+      "max_depth": 3,
+      "min_data_in_leaf": 30,
+      "lambda_l2": 10.0,
+      "max_bin": 63,
+      "verbosity": -1,
+      "num_threads": 1,
+      "force_col_wise": true,
+      "deterministic": true,
+      "feature_pre_filter": false
+    },
+    "max_rounds": 300,
+    "inner_early_stop": 30,
+    "nn": "same 64/64 SMAPE network; max100 epochs, same inner selection and cosine schedule",
+    "blend": "fixed 0.5 LGB SMAPE decision + 0.5 unrounded NN"
+  },
+  "selection": "Inner 20% patient holdout, seed42+fold, within outer train; no outer-label model selection",
+  "evaluation": "Same original folds.csv and same 12520 labels as prior top-method run",
+  "inference": "macOS sandbox denies raw training tables/Downloads/score files/other runs; current metadata batches via stdin only; no history cache",
+  "bootstrap": "2000 paired patient-cluster resamples of fixed OOF predictions, seed42; no retraining or multiplicity correction",
+  "scope": "Local adaptations of ranks1/4/5; rank1 original source unavailable; not audits of every original winning submission",
+  "source_sha256": {
+    "ampd/top_methods.py": "d2deac03b8e14badc29b2773d66facfdf69eec2980f14b1fea8c3cd1e7637c46",
+    "ampd/top_history_mask.py": "07c823254586e36a367eb13ed18d25d3e32b8782c79938d89bb7ebb28b547927",
+    "ampd/inference_stream.py": "f21297df98c992b8b24257fa4e4ea67cf5675582b7bfb3a022d6a31f0fca4087",
+    "scripts/run_top_history_ablation.py": "f97526e1112e05af092dad9c90a944763adeb9ca04da64dc9607d3104e82ea43",
+    "scripts/predict_top_isolated.py": "a54bc2488d05bfab42a8c4d8d32e91c5221f03e6d9dd3000f53f20e3225ad64f",
+    "folds.csv": "86abdd0826bffee29138ba84d1ef845458027b80c8995445b9efc651eded65e6"
+  }
+}

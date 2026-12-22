@@ -1,0 +1,60 @@
+{
+  "full_tests_passed": 35,
+  "scoring_rows_per_condition": 12520,
+  "conditions_checked": 14,
+  "neural_checkpoints_reloaded": 50,
+  "lightgbm_checkpoints_reloaded": 10,
+  "all_saved_predictions_reproduced": true,
+  "all_oof_metrics_recalculated": true,
+  "source_hashes_match_protocol": true,
+  "no_csv_records_in_inference_bundles": true,
+  "os_read_probes_denied": 15,
+  "fold_checks": [
+    {
+      "fold": 0,
+      "patient_splits_disjoint": true,
+      "frozen_weights_unchanged": true,
+      "frozen_scalers_unchanged": true,
+      "checkpoint_predictions_reproduced": true,
+      "earlier_calls_do_not_change_prediction": true,
+      "patient_identifier_does_not_change_prediction": true
+    },
+    {
+      "fold": 1,
+      "patient_splits_disjoint": true,
+      "frozen_weights_unchanged": true,
+      "frozen_scalers_unchanged": true,
+      "checkpoint_predictions_reproduced": true,
+      "earlier_calls_do_not_change_prediction": true,
+      "patient_identifier_does_not_change_prediction": true
+    },
+    {
+      "fold": 2,
+      "patient_splits_disjoint": true,
+      "frozen_weights_unchanged": true,
+      "frozen_scalers_unchanged": true,
+      "checkpoint_predictions_reproduced": true,
+      "earlier_calls_do_not_change_prediction": true,
+      "patient_identifier_does_not_change_prediction": true
+    },
+    {
+      "fold": 3,
+      "patient_splits_disjoint": true,
+      "frozen_weights_unchanged": true,
+      "frozen_scalers_unchanged": true,
+      "checkpoint_predictions_reproduced": true,
+      "earlier_calls_do_not_change_prediction": true,
+      "patient_identifier_does_not_change_prediction": true
+    },
+    {
+      "fold": 4,
+      "patient_splits_disjoint": true,
+      "frozen_weights_unchanged": true,
+      "frozen_scalers_unchanged": true,
+      "checkpoint_predictions_reproduced": true,
+      "earlier_calls_do_not_change_prediction": true,
+      "patient_identifier_does_not_change_prediction": true
+    }
+  ],
+  "comparison_png_visually_reviewed": true
+}

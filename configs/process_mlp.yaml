@@ -1,0 +1,74 @@
+experiment:
+  name: process_mlp
+  seed: 42
+  device: cpu
+  output_dir: runs
+
+data:
+  root: amp_data
+  base_visits: all
+  include_supplemental: false
+  standardize: true
+  process:
+    enabled: true
+    months: [0, 6, 12, 18, 24, 36, 48, 60, 72, 84]
+    include_control: true
+    include_gap: true
+    include_prior_count: true
+    include_visit_month: true
+  proteins:
+    enabled: false
+  peptides:
+    enabled: false
+
+cv:
+  scheme: patient_kfold
+  n_splits: 5
+  seed: 42
+  stratify_by: cohort
+
+model:
+  name: mlp
+  output_type: regression
+  params:
+    hidden_dims: [64, 64]
+    dropout: 0.1
+    activation: relu
+    output_activation: softplus
+    input_dropout: 0.0
+
+loss:
+  name: masked_mae
+
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+
+scheduler:
+  name: cosine
+  interval: epoch
+  params:
+    eta_min: 0.00001
+
+trainer:
+  max_epochs: 150
+  batch_size: 64
+  amp: true
+  grad_clip: 1.0
+  early_stopping:
+    enabled: true
+    monitor: val_smape
+    mode: min
+    patience: 20
+    min_delta: 0.0001
+  checkpoint:
+    monitor: val_smape
+    mode: min
+    save_top_k: 3
+    save_last: true
+    load_best_at_end: true
+
+evaluation:
+  metrics: [smape_plus_1, mae]
+  bootstrap: 200

@@ -1,0 +1,64 @@
+{
+  "audit_date": "2026-11-10",
+  "sources": [
+    {
+      "rank": 2,
+      "ref": "dc5e964768ef56302a32/2nd-solution",
+      "author": "Rib~",
+      "url": "https://www.kaggle.com/code/dc5e964768ef56302a32/2nd-solution",
+      "version": 12,
+      "notebook_source_sha256": "be3b915cb345b941b4390ecc839f28e70ebac624dd8e10bc4d4ed12d71066e2e",
+      "extracted_file": "sources/rank2.py",
+      "extracted_file_sha256": "9d8c672b3721b0fc80ec1f90144f172b99a438fadff94eb945836e644374b309",
+      "original_cells": 5,
+      "provenance": "Downloaded via public Kaggle kernels/pull API during audit",
+      "note": "Current accessible snapshot; not proven byte-identical to the 2023 winning submission."
+    },
+    {
+      "rank": 3,
+      "ref": "thajime/amp-pdpp-3rd-place-solution",
+      "author": "Hajime Tamura",
+      "url": "https://www.kaggle.com/code/thajime/amp-pdpp-3rd-place-solution",
+      "version": 8,
+      "notebook_source_sha256": "3f6f90792166baf8d157e8580b77c4feaf926e5db52fafaff0da1caa1c5f54be",
+      "extracted_file": "sources/rank3.py",
+      "extracted_file_sha256": "96da5bca4980332f22e593fdce0e265bb2f8bdb66ac924427711da4f4a2bc653",
+      "original_cells": 35,
+      "provenance": "Downloaded via public Kaggle kernels/pull API during audit",
+      "note": "Current accessible snapshot; not proven byte-identical to the 2023 winning submission."
+    },
+    {
+      "rank": 4,
+      "ref": "cdeotte/4th-place-solution-public-54-9-private-60-1",
+      "author": "Chris Deotte",
+      "url": "https://www.kaggle.com/code/cdeotte/4th-place-solution-public-54-9-private-60-1",
+      "version": 2,
+      "notebook_source_sha256": "518cdb40025f6600a29ee2011d96a2904cc48e6983e165d2ae00614a12c300a5",
+      "extracted_file": "sources/rank4.py",
+      "extracted_file_sha256": "1828d80b8ef0d6b79ca81bf56fa293fbea811bd5353312e9f5809656c3cd69e9",
+      "original_cells": 27,
+      "provenance": "Existing repository fourth_nb.json",
+      "note": "Current accessible snapshot; not proven byte-identical to the 2023 winning submission."
+    },
+    {
+      "rank": 5,
+      "ref": "ambrosm/pdpp-linear-and-isotonic-groups",
+      "author": "AmbrosM",
+      "url": "https://www.kaggle.com/code/ambrosm/pdpp-linear-and-isotonic-groups",
+      "version": 1,
+      "notebook_source_sha256": "8226214bd038b18ee3f18ce3b4e9cd3dd647e74147fba9fa1c9d71674a747672",
+      "extracted_file": "sources/rank5.py",
+      "extracted_file_sha256": "61691cae828b717300d30e476125672d6b8f843a4ca5f0e71db039532bb5c157",
+      "original_cells": 30,
+      "provenance": "Downloaded via public Kaggle kernels/pull API during audit",
+      "note": "Current accessible snapshot; not proven byte-identical to the 2023 winning submission."
+    }
+  ],
+  "unavailable": [
+    {
+      "rank": 1,
+      "url": "https://www.kaggle.com/code/dott1718/amp-model-stack3",
+      "status": "Kaggle public pull API returned HTTP 404; existing first_place_nb.json is the same error payload. Writeup available; implementation not verified."
+    }
+  ]
+}

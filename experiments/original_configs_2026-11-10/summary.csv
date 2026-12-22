@@ -1,0 +1,3 @@
+model,original_protocol_rows,smape_plus_1,mae,common_row_count,common_rows_smape_plus_1,run_dir,root_folds_match
+process_mlp,12578,55.24900242936983,5.226864249307744,12520,55.3095029906597,runs/original_configs_2026-11-10/process_mlp/20261110-162755,True
+process_ordinal,12578,54.74608857233745,5.301796788042614,12520,54.789164537663545,runs/original_configs_2026-11-10/process_ordinal/20261110-162804,True

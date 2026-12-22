@@ -1,0 +1,2 @@
+# Preserve attributed third-party audit snapshots byte-for-byte.
+audits/**/sources/*.py -whitespace linguist-vendored=true

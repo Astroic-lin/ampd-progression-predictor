@@ -1,0 +1,8 @@
+{
+  "history_window": 0,
+  "same_prior_training_labels": 21083,
+  "same_prior_scoring_labels": 12520,
+  "same_prior_folds": true,
+  "isolated_processes": 5,
+  "raw_file_probes_denied": 15
+}

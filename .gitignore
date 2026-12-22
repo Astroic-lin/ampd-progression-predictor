@@ -1,0 +1,10 @@
+.venv-gpu/
+.venv/
+.conda/
+runs/
+amp_data/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.pt
+*.log

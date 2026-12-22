@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-11-10T19:17:12.907628+08:00",
+  "models": [
+    "process_mlp",
+    "process_ordinal"
+  ],
+  "history_modes": [
+    "observed",
+    "current_only"
+  ],
+  "inference_isolation": "Separate process under macOS sandbox; raw amp_data and experiment files denied; other run directories denied; no network",
+  "inference_inputs": "Learned weights + train-fitted numeric preprocessing parameters + current label-free sample metadata batch through stdin",
+  "event_fields": [
+    "visit_id",
+    "patient_id",
+    "visit_month"
+  ],
+  "event_source": "Protein collection metadata for held-out patients, including collections lacking clinical labels",
+  "observed_mode": "Only already-arrived sample events of this held-out patient; no clinical-only visits",
+  "current_only_mode": "No patient history; historical flags/control/gap/count unknown; current month visible",
+  "diagnostic": "Freeze original fitted model and scaler, mask clinical history only at inference; retains original checkpoint-selection bias",
+  "retraining": "Original architectures/loss/optimizer/batch/budget; training origins restricted to observed sample events; features from same stream mode as prediction",
+  "selection": "Inner 20% patient holdout of outer training fold, seed42+fold; refit full outer training using selected epochs; outer labels only used after prediction",
+  "score_rows": "Same 12,578 observed target rows as original configurations; original folds.csv unchanged",
+  "no_posthoc_rounding": true,
+  "bootstrap": "2000 paired patient-cluster resamples of fixed OOF predictions, seed42",
+  "source_sha256": {
+    "ampd/inference_stream.py": "f21297df98c992b8b24257fa4e4ea67cf5675582b7bfb3a022d6a31f0fca4087",
+    "scripts/predict_isolated.py": "9f6b727b4e872467615241ac96d0cd31ec3c886f0be4cb48b2f0a08191da8908",
+    "scripts/run_isolated_inference.py": "661553be249859cd1f76769ea73d741e60d05847149891d3df5603f76f8a40fe",
+    "folds.csv": "86abdd0826bffee29138ba84d1ef845458027b80c8995445b9efc651eded65e6"
+  },
+  "limitations": "Observed stream is a conservative sample-only simulation, not the hidden competition API. Retraining also changes training origins and epoch selection; only frozen-model masking isolates input removal."
+}
